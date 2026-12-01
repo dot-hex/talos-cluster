@@ -63,7 +63,11 @@ spec:
               - name: VPN_PORT_FORWARDING
                 value: on
               - name: SERVER_REGIONS
-                value: CA Vancouver,CA Montreal
+                valueFrom:
+                  secretKeyRef:
+                    name: pia-configuration
+                    key: regions
+                # value: CA Vancouver,CA Montreal
                 #CA Ontario,,CA Vancouver,CA Montreal, CA Toronto, CA Vancouver,CA Ontario
               - name: PORT_FORWARD_ONLY
                 value: true
