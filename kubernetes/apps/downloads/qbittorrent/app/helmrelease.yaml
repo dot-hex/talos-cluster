@@ -136,6 +136,12 @@ spec:
             port-forward:
               - path: /tmp/gluetun
                 readOnly: true
+      gluetun-servers:
+        existingClaim: gluetun
+        advancedMounts:
+          main:
+            gluetun:
+              - path: /gluetun
       media:
         type: nfs
         server: nas.dot-hex.xyz
