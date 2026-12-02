@@ -109,6 +109,8 @@ spec:
                   secretKeyRef:
                     name: pia-configuration
                     key: password
+              - name: PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET
+                value: strong
             # Configure the container-specific securityContext
             securityContext:
               capabilities:
