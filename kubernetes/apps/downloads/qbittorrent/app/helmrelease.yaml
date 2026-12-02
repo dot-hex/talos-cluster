@@ -111,6 +111,8 @@ spec:
                     key: password
               - name: PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET
                 value: strong
+              - name: OPENVPN_ENDPOINT_PORT
+                value: 8080
             # Configure the container-specific securityContext
             securityContext:
               capabilities:
