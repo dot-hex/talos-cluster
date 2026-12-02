@@ -32,29 +32,29 @@ spec:
           securityContext:
             fsGroup: 568
             fsGroupChangePolicy: "OnRootMismatch"
-        initContainers:
-          init-gluetun:
-            image:
-              repository: ghcr.io/qdm12/gluetun
-              tag: latest@sha256:588669f087afa1c57199bd82dcb9160a141cf1285a3eb8a0baa0d513feca98fa
-            # args: 'update -providers "private internet access" -minratio 0.1'
-            args:
-              - update
-              - -providers
-              - private internet access
-              - -minratio
-              - "0.1"
-            env:
-              - name: OPENVPN_USER
-                valueFrom:
-                  secretKeyRef:
-                    name: pia-configuration
-                    key: user
-              - name: OPENVPN_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: pia-configuration
-                    key: password
+        # initContainers:
+          # init-gluetun:
+            # image:
+              # repository: ghcr.io/qdm12/gluetun
+              # tag: latest@sha256:588669f087afa1c57199bd82dcb9160a141cf1285a3eb8a0baa0d513feca98fa
+            ##used to update the PIA list when starting. Container has to be run in non VPN mode in order to allow calls out.
+            # args:
+            #   - update
+            #   - -providers
+            #   - private internet access
+            #   - -minratio
+            #   - "0.1"
+            # env:
+            #   - name: OPENVPN_USER
+            #     valueFrom:
+            #       secretKeyRef:
+            #         name: pia-configuration
+            #         key: user
+            #   - name: OPENVPN_PASSWORD
+            #     valueFrom:
+            #       secretKeyRef:
+            #         name: pia-configuration
+            #         key: password
         containers:
           app:
             dependsOn: gluetun
@@ -90,14 +90,12 @@ spec:
                   secretKeyRef:
                     name: pia-configuration
                     key: regions
-                # value: CA Vancouver,CA Montreal
-                #CA Ontario,,CA Vancouver,CA Montreal, CA Toronto, CA Vancouver,CA Ontario
               - name: PORT_FORWARD_ONLY
                 value: true
               - name: FIREWALL_INPUT_PORTS
                 value: &port 8080
               - name: FIREWALL_OUTBOUND_SUBNETS
-                # Allow access to k8s subnets
+                # Allow access to k8s dns
                 value: "10.43.0.0/16"
               - name: BLOCK_SURVEILLANCE
                 value: on
@@ -113,10 +111,6 @@ spec:
                   secretKeyRef:
                     name: pia-configuration
                     key: password
-              - name: PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET
-                value: strong
-              - name: OPENVPN_ENDPOINT_PORT
-                value: 8080
             # Configure the container-specific securityContext
             securityContext:
               capabilities:
@@ -167,8 +161,8 @@ spec:
         existingClaim: gluetun
         advancedMounts:
           main:
-            init-gluetun:
-              - path: /gluetun
+            # init-gluetun:
+            #   - path: /gluetun
             gluetun:
               - path: /gluetun
       media:
