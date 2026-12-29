@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/dot-hex/mapi
-              tag: 0.0.4@sha256:cf132fb1cd6ec4e5a2ee7be1a0f750adaf1591c497f8fe397b495247f3bb3b37
+              tag: latest
             env:
               TZ: America/Los_Angeles
               POLL_TIME: 300
