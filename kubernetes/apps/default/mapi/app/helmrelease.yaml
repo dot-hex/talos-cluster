@@ -25,10 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/dot-hex/mapi
-              tag: 0.0.9@sha256:3ee2dc9fb7720e60dc7825304ca6e8ce824d1dae6d1168aa8d1cfa5fee91db04
-            env:
-              TZ: America/Los_Angeles
-              POLL_TIME: 300
+              tag: 0.1.0@sha256:087529a58e9a9316a1e01434176ca64ac5d5d092653aab71f092e864949ea5a4
             envFrom:
               - secretRef:
                   name: mapi-config
