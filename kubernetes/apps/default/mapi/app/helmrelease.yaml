@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/dot-hex/mapi
-              tag: 0.1.0@sha256:087529a58e9a9316a1e01434176ca64ac5d5d092653aab71f092e864949ea5a4
+              tag: 0.1.1@sha256:d079519fd028e34cdad66afe5b8056753cf3655a118dee37576a9420719d7653
             envFrom:
               - secretRef:
                   name: mapi-config
